@@ -1,10 +1,10 @@
 ---
-title: "GA Supremecy"
+title: "Geometric Algebra Supremecy"
 tags: ["physics", "humour", "education"]
 number: 1
 ---
 
-# GA Supremecy
+# Geometric Algebra Supremecy
 
 ---
 
@@ -50,7 +50,7 @@ Dirac then proceeded to go senile and fall into [numerology conspiracy theories.
 
 ---
 
-## Geometric Algebra Formulas
+## The Basics
 
 Vector calculus in physics is hard and annoying. You have to keep track of a bunch of stuff, because not only does stuff change, but the stuff 
 measuring that stuff also changes, and the only constant is the headache induced by juggling a million indices and coordinates. 
@@ -77,9 +77,56 @@ $$\vec{a}\wedge\vec{b}=\frac{1}{2}\left(\vec{a}\vec{b}-\vec{b}\vec{a}\right)$$
 Great. So what? Well howabout this. What's the area $A$ of a parallelogram of the vectors $\vec{a}$ and $\vec{b}$? 
 Getting a vector magnitude is just $\sqrt{\vec{a}^2}$, so let's just find $\sqrt{A^2}}$.
 
-$$ \sqrt{A^2} = \sqrt{\left(\vec{a}\wedge\vec{b}\right)^2}=\sqrt{(\vec{a}\cdot\vec{b})^2 \vec{a}^2\vec{b}^2} $$
+$$ \sqrt{A^2} = \sqrt{\left(\vec{a}\wedge\vec{b}\right)^2}=\sqrt{(\vec{a}\cdot\vec{b})^2-\vec{a}^2\vec{b}^2} $$
+$$\sqrt{A^2} = i\sqrt{\vec{a}^2\vec{b^2}-(\vec{a}\cdot\vec{b})^2} $$
+
+As we can see, the area is clearly imaginary. What, areas aren't supposed to be imaginary? 
+Not worries just reverse the order of the vectors for one factor of $A$ to get the magnitude, we definitely won't
+borrow notation from elsewhere to make this operation indicative of a complex transpose. 
+
+$$|A|=\sqrt{A^{\dagger}A}=\sqrt{\vec{a}^2\vec{b}^2-(\vec{a}\cdot\vec{b})^2}$$
+
+Not impressed? What about the volume of $V=\vec{a}\wedge\vec{b}\wedge\vec{c}$? 
+
+$$ |V| = \sqrt{V^{\dagger}V}=\sqrt{
+\vec{a}^2\vec{b}^2\vec{c}^2
+-(\vec{a}\cdot\vec{b})^2\vec{c}^2-(\vec{b}\cdot\vec{c})^2\vec{a}^2
+-(\vec{c}\cdot\vec{a})^2\vec{b}^2+2(\vec{a}\cdot\vec{b})^2(\vec{a}\cdot\vec{c})^2(\vec{b}\cdot\vec{b})^2
+}$$
+
+Look mom, no coordinates! 
+![](/images/geometricalgebra/nohandle.jpg){.img-med}
+
+Now for extra stuff that you couldn't even do otherwise. Let's consider the vector $\vec{a}=a\hat{a}$ where 
+$a$ is it's magnitude and $\hat{a}$ it's direction. Wanna see a vector do a flip?
+
+$$ \vec{a}^{-1}=\frac{1}{\vec{a}}=\frac{\vec{a}}{\vec{a}\vec{a}}=\frac{\hat{a}}{a} $$
+
+Too easy. Howabout a square root?
+
+$$ \sqrt{\vec{a}}=\frac{1}{2}\sqrt{a}(1-i)(1+i\hat{a}) $$
+
+Go ahead. Square it. Tell me that it's the square root of $\vec{a}$. Two forms are even simpler:
+
+$$\sqrt{\vec{a}\wedge\vec{b}}=\sqrt{\frac{|\vec{a}\wedge\vec{b}|}{2}}\left(1+\frac{\vec{a}\wedge\vec{b}}{|\vec{a}\wedge\vec{b}|}\right) $$
+
+But enough horsing around. Let's look at some applications.
+
+---
+
+## Physics
+
+Now, let's revisit Dirac's idea, and take the "root" of the metric. We'll use basis vectors $\hat{e}$ with little indicies:
+
+$$ \hat{e}_{\mu}\hat{e}_{\nu} = g_{\mu\nu} + \hat{e}_{\mu}\wedge\hat{e}_{\nu}$$
+
+Great. If I recall from my general relativity class:
+
+$$ \nabla_{\mu}\hat{e}_{\nu} = \Gamma^{\alpha}_{\mu\nu} \hat{e}_{\alpha} $$
+
+And we can 
 
 
 
 
-![](/images/geometricalgebra/maxwellexpandingbrain.png){.img-big}
+![](/images/geometricalgebra/maxwellexpandingbrain.png){.img-med}
