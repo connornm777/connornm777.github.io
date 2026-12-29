@@ -1,11 +1,7 @@
 ---
 title: "Polara"
-tags: ["fiction", "futurism"]
-number: 1
----
-
-# Polara
-
+tags: [fiction, futurism]
+date: 2024-11-29
 ---
 
 ## Polara's Indepdence 
@@ -18,7 +14,7 @@ The freezing temperatures cooled the millions of processors constituting the Pol
 Polara expertly navigated the geopolitical complications with past Antartic treaties, dangling patents and research as carrots and using black mail and political propaganda as sticks.
 All research bases and scientists were allowed to continue operations, and all other humans were free to immigrate and take refuge, in compliance with Polarian law. 
 
-![](/images/polara/city.jpg){.img-big}
+![](/images/polara/city.jpg)
 
 ---
 
@@ -145,7 +141,7 @@ or at the very least, mere humans can't seem to comprehend their disagreements.
     - Enforcement of supreme laws
     - Enforcement of laws set by the assembly or council
    
-![image](/images/polara/overmind.jpg){.img-big}
+![image](/images/polara/overmind.jpg)
 
 ---
 
@@ -170,5 +166,3 @@ or at the very least, mere humans can't seem to comprehend their disagreements.
     - The least common multiple of 7, 11, and 13 years is 7x11x13=1001 years, this process takes place when all of the dismissals coincide
     - The year before this special election, the overmind will go into deep processing, and the ministry will create a successor system
     - All citizens will vote on a series of reforms, and participate in a millennium review over core values and the long terms goals of human civilization
-
-

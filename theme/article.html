@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><a href="/">Unlucky Charms</a></nav>
+<main>
+<h1>$title$</h1>
+<p class="meta">$if(date)$<time>$date$</time>$endif$$for(tags)$ · $tags$$endfor$</p>
+$body$
+</main>
+$if(draft)$$else$
+<footer id="disqus_thread"><button id="comments">Show comments</button></footer>
+<script>
+// Disqus is only contacted if the reader asks for the comments.
+document.getElementById("comments").onclick = function () {
+  window.disqus_config = function () {
+    this.page.url = "https://connornm777.github.io/$slug$/";
+    this.page.identifier = "$slug$";
+  };
+  var s = document.createElement("script");
+  s.src = "https://connornm777-github-io.disqus.com/embed.js";
+  document.head.appendChild(s);
+  this.disabled = true;
+  this.textContent = "Loading comments…";
+};
+</script>
+$endif$
+</body>
+</html>

@@ -1,0 +1,56 @@
+@font-face {
+  font-family: "Math";
+  src: url("/math.woff2") format("woff2");
+  font-display: swap;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+  font: 1rem/1.6 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color: #222;
+  background: #fff;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 2rem 0 1rem; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+
+a { color: #0645ad; }
+nav a { color: inherit; }
+hr { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+.meta, time { color: #666; font-size: .875rem; }
+ul, ol { padding-left: 1.5rem; }
+
+img {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  max-height: 32rem;
+}
+
+/* Anything wider than the screen scrolls by itself, not the whole page. */
+pre, table, math[display="block"] { max-width: 100%; overflow-x: auto; }
+pre { padding: .75rem; background: #f5f5f5; }
+table { display: block; border-collapse: collapse; }
+th, td { padding: .25rem .75rem; border: 1px solid #ddd; }
+
+math { font-family: "Math", math; font-size: 1.1em; }
+math[display="block"] { margin: 1.25rem 0; padding: .25rem 0; overflow-y: hidden; }
+menclose[notation="box"] { border: 1px solid; padding: .5rem; }
+
+.articles { list-style: none; padding: 0; }
+.articles li { display: flex; gap: 1.5rem; margin: .75rem 0; }
+.articles time { flex: none; line-height: 1.8; }
+.articles .meta { display: block; }
+
+footer { margin-top: 4rem; }
+button { font: inherit; padding: .5rem 1rem; border: 1px solid #999; background: none; color: inherit; cursor: pointer; }
+
+@media (max-width: 30rem) {
+  .articles li { display: block; }
+}

@@ -1,11 +1,7 @@
 ---
 title: "Functional Forms and Gauges"
-tags: ["physics", "education"]
-number: 1
+tags: [physics, education]
+date: 2024-12-15
 ---
 
-# Functional Forms and Gauges
-
-
-## 
-
+##
