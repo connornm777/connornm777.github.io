@@ -1,0 +1,116 @@
+#!/bin/sh
+# Write, preview and publish articles. See README.md.
+set -eu
+cd "$(dirname "$0")"
+
+die() { echo "blog: $*" >&2; exit 1; }
+
+slug() {
+	s=$(basename "${1:-}" .md)
+	case $s in ''|*[!a-z0-9-]*) die "name the article with lowercase letters, digits and dashes, like: my-article" ;; esac
+	echo "$s"
+}
+
+# page FILE SLUG [pandoc options]: one article and its line on the homepage
+page() {
+	file=$1 slug=$2; shift 2
+	mkdir -p "$out/$slug"
+	pandoc -f commonmark_x+yaml_metadata_block -t html --mathml --wrap=none \
+		--template theme/article.html -V slug="$slug" "$@" "$file" -o "$out/$slug/index.html" || return
+	pandoc -f commonmark_x+yaml_metadata_block -t html --mathml --wrap=none \
+		--template theme/entry.html -V slug="$slug" "$@" "$file" >> "$out/entries" 2>/dev/null
+}
+
+# mathcheck HTML: unbalanced braces make pandoc print the LaTeX as plain text
+mathcheck() {
+	! sed -e 's/<pre.*<\/pre>//' -e '/<pre/,/<\/pre>/d' -e 's/<code[^>]*>[^<]*<\/code>//g' "$1" |
+		grep -Eo '\$\$.{0,60}|\$[^$<]*\\[a-zA-Z].{0,60}' >&2 || { echo "blog: broken equation above" >&2; return 1; }
+}
+
+# build [drafts]: make the whole site in _site (in a subshell, to keep its variables to itself)
+build() (
+	command -v pandoc >/dev/null || die "pandoc is not installed (brew install pandoc, apt install pandoc)"
+	out=_site.new; rm -rf $out; mkdir $out; : > $out/entries
+	for f in articles/*.md; do
+		page "$f" "$(slug "$f")" --fail-if-warnings && mathcheck "$out/$(slug "$f")/index.html" || { echo "blog: could not build $f" >&2; return 1; }
+	done
+	if [ "${1:-}" = drafts ]; then
+		for f in drafts/*.md; do
+			[ ! -e "$f" ] || page "$f" "$(slug "$f")" -V draft=1 || echo "blog: skipped $f" >&2
+		done
+	fi
+	sort -r $out/entries > $out/sorted
+	sed -e "/<!--articles-->/{r $out/sorted
+d
+}" theme/index.html > $out/index.html
+	rm $out/entries $out/sorted
+	cp theme/style.css theme/math.woff2 $out/
+	cp -R images $out/
+
+	# Addresses from the old site
+	mkdir $out/html
+	for old in home: riemann:riemann/ polara:polara/; do
+		echo "<!DOCTYPE html><meta http-equiv=\"refresh\" content=\"0; url=/${old#*:}\"><a href=\"/${old#*:}\">Moved</a>" > "$out/html/${old%%:*}.html"
+	done
+	# Refresh in place, so a running preview keeps its folder
+	mkdir -p _site; rm -rf _site/*; mv $out/* _site/; rmdir $out
+)
+
+write() {
+	s=$(slug "${1:-}"); f=articles/$s.md
+	if [ ! -e "$f" ]; then
+		mkdir -p drafts; f=drafts/$s.md
+		[ -e "$f" ] || printf -- '---\ntitle: "%s"\ntags: []\ndate: %s\n---\n\n' "$s" "$(date +%F)" > "$f"
+	fi
+	nvim "$f"
+}
+
+preview() {
+	build drafts || die "fix the article above first"
+	python3 -m http.server "${PORT:-8000}" --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
+	server=$!
+	trap 'kill $server 2>/dev/null' EXIT
+	trap 'exit 0' INT TERM
+	echo "http://localhost:${PORT:-8000} (refresh after saving, Ctrl-C to stop)"
+	while sleep 1; do
+		kill -0 $server 2>/dev/null || die "port ${PORT:-8000} is in use, try: PORT=8001 ./blog preview"
+		[ -z "$(find articles drafts images theme -newer _site/index.html 2>/dev/null | head -1)" ] || build drafts || touch _site/index.html
+	done
+}
+
+# check before publishing; without pandoc, GitHub does the checking instead
+check() {
+	command -v pandoc >/dev/null || return 0
+	build
+}
+
+publish() {
+	s=$(slug "${1:-}"); f=articles/$s.md
+	[ "$(git branch --show-current)" = main ] || die "switch to the main branch first: git switch main"
+	if [ -e "drafts/$s.md" ]; then
+		[ ! -e "$f" ] || die "both drafts/$s.md and $f exist, remove one"
+		sed "s/^date: .*/date: $(date +%F)/" "drafts/$s.md" > "$f"
+		if ! check; then rm "$f"; die "not published, still in drafts"; fi
+		rm "drafts/$s.md"
+	elif [ -e "$f" ]; then
+		check || die "not published"
+	else
+		die "no article called $s"
+	fi
+	set -- "$f"
+	[ -z "$(git ls-files "drafts/$s.md")" ] || set -- "$@" "drafts/$s.md"
+	[ ! -d "images/$s" ] || set -- "$@" "images/$s"
+	git add -A -- "$@"
+	git diff --cached --quiet -- "$@" || git commit -q -m "Publish $s" -- "$@"
+	git pull -q --rebase --autostash origin main
+	git push -q origin main
+	echo "https://connornm777.github.io/$s/ will be up in about a minute"
+	echo "If it is not, look at https://github.com/connornm777/connornm777.github.io/actions"
+}
+
+case ${1:-} in
+	write|publish) "$1" "${2:-}" ;;
+	preview) preview ;;
+	build) build || exit 1 ;;
+	*) echo "usage: ./blog write NAME | preview | publish NAME" >&2; exit 1 ;;
+esac

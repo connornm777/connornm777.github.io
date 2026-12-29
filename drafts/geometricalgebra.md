@@ -1,11 +1,7 @@
 ---
 title: "Geometric Algebra Supremecy"
-tags: ["physics", "humour", "education"]
-number: 1
----
-
-# Geometric Algebra Supremecy
-
+tags: [physics, humour, education]
+date: 2024-12-13
 ---
 
 ## History 
@@ -95,7 +91,7 @@ $$ |V| = \sqrt{V^{\dagger}V}=\sqrt{
 }$$
 
 Look mom, no coordinates! 
-![](/images/geometricalgebra/nohandle.jpg){.img-med}
+![](/images/geometricalgebra/nohandle.jpg)
 
 Now for extra stuff that you couldn't even do otherwise. Let's consider the vector $\vec{a}=a\hat{a}$ where 
 $a$ is it's magnitude and $\hat{a}$ it's direction. Wanna see a vector do a flip?
@@ -129,4 +125,4 @@ And we can
 
 
 
-![](/images/geometricalgebra/maxwellexpandingbrain.png){.img-med}
+![](/images/geometricalgebra/maxwellexpandingbrain.png)

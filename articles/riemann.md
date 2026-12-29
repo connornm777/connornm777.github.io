@@ -1,13 +1,8 @@
 ---
 title: "Riemann Curvature Tensor"
-tags: ["education", "physics"]
-number: 2
+tags: [education, physics]
+date: 2024-12-13
 ---
-
-# Riemann Curvature Tensor
-
----
-
 
 - In flat space, each point can be identified with a position vector
 - The position of a point given a position vector from another point is the sum of those position vectors
@@ -21,7 +16,7 @@ can be indicated with a position vector originating from another point that is c
 - Let the vector $\delta \vec{w}$ points from point $A$ to neighboring point $C$
 
 
-![image](../images/riemann/abc.png){.img-med}
+![image](/images/riemann/abc.png)
 
 ---
 
@@ -31,7 +26,7 @@ can be indicated with a position vector originating from another point that is c
 - $E$ and $D$ are NOT close to $A$, and cannot be uniquely identified with a position vector from $A$ to $E$ or $D$
 
 
-![image](../images/riemann/abcde.png){.img-med}
+![image](/images/riemann/abcde.png)
 
 
 ---
@@ -40,7 +35,7 @@ can be indicated with a position vector originating from another point that is c
 - Their sum $\delta\vec{w}+\delta\vec{u}$ is long enough to need corrections, and does not uniquely identify a point in space
 - In general for curved space, the points $D$ and $E$ do not coincide
 
-![image](../images/riemann/abcde.png){.img-med}
+![image](/images/riemann/abcde.png)
 
 ---
 
@@ -50,22 +45,26 @@ a vector $\delta \vec{w}^{\prime}$ at point $B$, and parallel transport $\delta\
 - In flat space, the point $F$ would just be identified with the position vector $\delta\vec{u}+\delta\vec{w}$
 - Instead for curved torsionless space, we have $\delta \vec{u} + \delta{w}^{\prime}=\delta \vec{w} + \delta{u}^{\prime}$
 
-![image](../images/riemann/abcdef.png){.img-med}
+![image](/images/riemann/abcdef.png)
 
 ---
 
 - If there is torsion, even $\delta \vec{w} +\delta\vec{u}^{\prime}$ and $\delta \vec{u} +\delta\vec{w}^{\prime}$ do not coincide to the same point
 
-![image](../images/riemann/abcdegh.png){.img-med}
+![image](/images/riemann/abcdegh.png)
 
 ---
 - We will assume no torsion
 - The lowest order correction from parallel transport is the gradient along the transport path vector
 
-$$\delta\vec{u}^{\prime}=\delta\vec{u}+\nabla_{{\delta\vec{w}}}\delta\vec{u}\qquad
-\delta\vec{w}^{\prime}=\delta\vec{w}+\nabla_{{\delta\vec{u}}}\delta\vec{w}$$
+$$
+\begin{aligned}
+\delta\vec{u}^{\prime}&=\delta\vec{u}+\nabla_{\delta\vec{w}}\delta\vec{u} \\
+\delta\vec{w}^{\prime}&=\delta\vec{w}+\nabla_{\delta\vec{u}}\delta\vec{w}
+\end{aligned}
+$$
 
-![image](../images/riemann/abcf.png){.img-med}
+![image](/images/riemann/abcf.png)
 
 ---
 
@@ -73,29 +72,32 @@ $$\delta\vec{u}^{\prime}=\delta\vec{u}+\nabla_{{\delta\vec{w}}}\delta\vec{u}\qqu
 - We can transport another vector $\vec{v}$ on the path $ABF$, and the path $ACF$ and compare the difference at point $F$
 
 
-![image](../images/riemann/abcfdv.png){.img-med}
+![image](/images/riemann/abcfdv.png)
 
 
 $$
-\vec{v}_{AC}=\vec{v}+\nabla_{\delta \vec{w}}\vec{v} \qquad
-\vec{v}_{ACF}=\vec{v}_{AC}+\nabla_{\delta \vec{u}^{\prime}}\vec{v}_{AC}\qquad
-\vec{v}_{AB}=\vec{v}+\nabla_{\delta \vec{u}}\vec{v}\qquad
-\vec{v}_{ABF}=\vec{v}_{AB}+\nabla_{\delta \vec{w}^{\prime}}\vec{v}_{AB}
+\begin{aligned}
+\vec{v}_{AC}&=\vec{v}+\nabla_{\delta\vec{w}}\vec{v} \\
+\vec{v}_{ACF}&=\vec{v}_{AC}+\nabla_{\delta\vec{u}^{\prime}}\vec{v}_{AC} \\
+\vec{v}_{AB}&=\vec{v}+\nabla_{\delta\vec{u}}\vec{v} \\
+\vec{v}_{ABF}&=\vec{v}_{AB}+\nabla_{\delta\vec{w}^{\prime}}\vec{v}_{AB}
+\end{aligned}
 $$
 
 $$
-\implies\delta\vec{v}=\vec{v}_{ABF}-\vec{v}_{ACF}
-=\left(1+\nabla_{\delta\vec{w}^{\prime}}\right){\vec{v}}_{AB}
--\left(1+\nabla_{\delta\vec{u}^{\prime}}\right){\vec{v}}_{AC}
-=\left(1+\nabla_{\delta\vec{w}^{\prime}}\right)\left(1+\nabla_{\delta\vec{u}}\right)\vec{v}
--\left(1+\nabla_{\delta\vec{u}^{\prime}}\right)\left(1+\nabla_{\delta\vec{w}}\right)\vec{v}
+\begin{aligned}
+\implies\delta\vec{v}&=\vec{v}_{ABF}-\vec{v}_{ACF} \\
+&=\left(1+\nabla_{\delta\vec{w}^{\prime}}\right)\vec{v}_{AB}-\left(1+\nabla_{\delta\vec{u}^{\prime}}\right)\vec{v}_{AC} \\
+&=\left(1+\nabla_{\delta\vec{w}^{\prime}}\right)\left(1+\nabla_{\delta\vec{u}}\right)\vec{v} \\
+&\quad-\left(1+\nabla_{\delta\vec{u}^{\prime}}\right)\left(1+\nabla_{\delta\vec{w}}\right)\vec{v}
+\end{aligned}
 $$
 
 $$
-\implies\delta\vec{v}=\left[
-\left(1+\nabla_{\delta\vec{w}^{\prime}}\right)\left(1+\nabla_{\delta\vec{u}}\right)
--\left(1+\nabla_{\delta\vec{u}^{\prime}}\right)\left(1+\nabla_{\delta\vec{w}}\right)
-\right]\vec{v}\\
+\begin{aligned}
+\implies\delta\vec{v}&=\big[\left(1+\nabla_{\delta\vec{w}^{\prime}}\right)\left(1+\nabla_{\delta\vec{u}}\right) \\
+&\quad-\left(1+\nabla_{\delta\vec{u}^{\prime}}\right)\left(1+\nabla_{\delta\vec{w}}\right)\big]\vec{v}
+\end{aligned}
 $$
 
 ---
@@ -104,24 +106,29 @@ The Riemann tensor is defined by $\delta \vec{v}=R(\delta \vec{w}, \delta \vec{u
 We can calculate it up to the lowest surviving order ($\nabla_{\vec{a}+\vec{b}}=\nabla_{\vec{a}}+\nabla_{\vec{b}}$):
 
 $$
-\implies R(\delta \vec{w}, \delta \vec{u})=\left(1+\nabla_{\delta\vec{w}^{\prime}}\right)\left(1+\nabla_{\delta\vec{u}}\right)
--\left(1+\nabla_{\delta\vec{u}^{\prime}}\right)\left(1+\nabla_{\delta\vec{w}}\right)
-=\left(1+\nabla_{\delta\vec{w}+\nabla_{\delta\vec{u}}\delta\vec{w}}\right)\left(1+\nabla_{\delta\vec{u}}\right)
--\left(1+\nabla_{\delta\vec{u}+\nabla_{\delta\vec{w}}\delta\vec{u}}\right)\left(1+\nabla_{\delta\vec{w}}\right)\\
+\begin{aligned}
+&\implies R(\delta\vec{w}, \delta\vec{u}) \\
+&=\left(1+\nabla_{\delta\vec{w}^{\prime}}\right)\left(1+\nabla_{\delta\vec{u}}\right) \\
+&\quad-\left(1+\nabla_{\delta\vec{u}^{\prime}}\right)\left(1+\nabla_{\delta\vec{w}}\right) \\
+&=\left(1+\nabla_{\delta\vec{w}+\nabla_{\delta\vec{u}}\delta\vec{w}}\right)\left(1+\nabla_{\delta\vec{u}}\right) \\
+&\quad-\left(1+\nabla_{\delta\vec{u}+\nabla_{\delta\vec{w}}\delta\vec{u}}\right)\left(1+\nabla_{\delta\vec{w}}\right)
+\end{aligned}
 $$
 
 $$
-=\left(1+\nabla_{\delta\vec{w}}+\nabla_{\nabla_{\delta\vec{u}}\delta\vec{w}}\right)\left(1+\nabla_{\delta\vec{u}}\right)\\
--\left(1+\nabla_{\delta\vec{u}}+\nabla_{\nabla_{\delta\vec{w}}\delta\vec{u}}\right)\left(1+\nabla_{\delta\vec{w}}\right)
-=\nabla_{\delta\vec{w}}\nabla_{\delta\vec{u}}-\nabla_{\delta\vec{u}}\nabla_{\delta\vec{w}}
-+\nabla_{\nabla_{\delta \vec{u}}\delta\vec{w}}-\nabla_{\nabla_{\delta\vec{w}}\delta\vec{u}} + O(\delta^3)\\
+\begin{aligned}
+&=\left(1+\nabla_{\delta\vec{w}}+\nabla_{\nabla_{\delta\vec{u}}\delta\vec{w}}\right)\left(1+\nabla_{\delta\vec{u}}\right) \\
+&\quad-\left(1+\nabla_{\delta\vec{u}}+\nabla_{\nabla_{\delta\vec{w}}\delta\vec{u}}\right)\left(1+\nabla_{\delta\vec{w}}\right) \\
+&=\nabla_{\delta\vec{w}}\nabla_{\delta\vec{u}}-\nabla_{\delta\vec{u}}\nabla_{\delta\vec{w}} \\
+&\quad+\nabla_{\nabla_{\delta\vec{u}}\delta\vec{w}}-\nabla_{\nabla_{\delta\vec{w}}\delta\vec{u}}+O(\delta^3)
+\end{aligned}
 $$
 
 $$
-\approx\nabla_{\delta\vec{w}}\nabla_{\delta\vec{u}}-\nabla_{\delta\vec{u}}\nabla_{\delta\vec{w}}
-+\nabla_{\nabla_{\delta \vec{u}}\delta\vec{w}}-\nabla_{\nabla_{\delta\vec{w}}\delta\vec{u}}
-=\nabla_{\delta\vec{w}}\nabla_{\delta\vec{u}}-\nabla_{\delta\vec{u}}\nabla_{\delta\vec{w}}
--\nabla_{\left(\nabla_{\delta\vec{w}}\delta\vec{u} - \nabla_{\delta\vec{u}}\delta\vec{w}\right)}
+\begin{aligned}
+&\approx \nabla_{\delta\vec{w}}\nabla_{\delta\vec{u}}-\nabla_{\delta\vec{u}}\nabla_{\delta\vec{w}}+\nabla_{\nabla_{\delta\vec{u}}\delta\vec{w}}-\nabla_{\nabla_{\delta\vec{w}}\delta\vec{u}} \\
+&=\nabla_{\delta\vec{w}}\nabla_{\delta\vec{u}}-\nabla_{\delta\vec{u}}\nabla_{\delta\vec{w}}-\nabla_{\left(\nabla_{\delta\vec{w}}\delta\vec{u}-\nabla_{\delta\vec{u}}\delta\vec{w}\right)}
+\end{aligned}
 $$
 
 The Lie bracket of two vectors yields another vector defined by $\vec{\mathcal{L}}(\vec{a}, \vec{b})=\nabla_{\vec{a}}\vec{b}-\nabla_{\vec{b}}\vec{a}$,
@@ -132,7 +139,3 @@ $$
 =\left[\nabla_{\delta\vec{w}}, \nabla_{\delta\vec{u}}\right]
 -\nabla_{\vec{\mathcal{L}}(\delta \vec{w}, \delta \vec{u})}}
 $$
-
-
-
-
