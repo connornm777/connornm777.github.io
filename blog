@@ -78,16 +78,22 @@ preview() {
 	done
 }
 
+# check before publishing; without pandoc, GitHub does the checking instead
+check() {
+	command -v pandoc >/dev/null || return 0
+	build
+}
+
 publish() {
 	s=$(slug "${1:-}"); f=articles/$s.md
 	[ "$(git branch --show-current)" = main ] || die "switch to the main branch first: git switch main"
 	if [ -e "drafts/$s.md" ]; then
 		[ ! -e "$f" ] || die "both drafts/$s.md and $f exist, remove one"
 		sed "s/^date: .*/date: $(date +%F)/" "drafts/$s.md" > "$f"
-		if ! build; then rm "$f"; die "not published, still in drafts"; fi
+		if ! check; then rm "$f"; die "not published, still in drafts"; fi
 		rm "drafts/$s.md"
 	elif [ -e "$f" ]; then
-		build || die "not published"
+		check || die "not published"
 	else
 		die "no article called $s"
 	fi
@@ -96,8 +102,10 @@ publish() {
 	[ ! -d "images/$s" ] || set -- "$@" "images/$s"
 	git add -A -- "$@"
 	git diff --cached --quiet -- "$@" || git commit -q -m "Publish $s" -- "$@"
-	git push origin main
+	git pull -q --rebase --autostash origin main
+	git push -q origin main
 	echo "https://connornm777.github.io/$s/ will be up in about a minute"
+	echo "If it is not, look at https://github.com/connornm777/connornm777.github.io/actions"
 }
 
 case ${1:-} in

@@ -1,26 +1,51 @@
-# connornm777.github.io
+# How to write an article
 
-    ./blog write my-article     open it in nvim (starts a draft if it's new)
-    ./blog preview              see the site and drafts at localhost:8000
-    ./blog publish my-article   put it online
+Open a terminal in this folder (`cd connornm777.github.io`).
 
-Articles are Markdown files. You never touch HTML: GitHub builds it after each push.
+**1. Write it.** Pick a short name with lowercase letters, digits and dashes:
 
-- `articles/` is published, `drafts/` is not
-- `images/my-article/` holds pictures for that article: `![](/images/my-article/cat.jpg)`
-- `theme/` is the look of the site
+    ./blog write my-article
 
-Every article starts with its title, tags and date:
+This opens nvim. Change the title and tags at the top, write below the second `---`,
+then save and quit with `:wq`. It is a draft, so nobody sees it on the site yet. Run
+the same command to keep working on it.
 
-    ---
-    title: "My article"
-    tags: [physics]
-    date: 2026-12-29
-    ---
+**2. Publish it.**
 
-Math is LaTeX, `$x^2$` in a sentence or `$$x^2$$` on its own line. Use `aligned` with
-`\\` to break long equations. If an equation has a mistake, publishing stops and
-shows where.
+    ./blog publish my-article
 
-You need nvim, git, and for previews pandoc and python3 (`brew install pandoc` or
-`apt install pandoc`).
+About a minute later it is at `https://connornm777.github.io/my-article/` and on the
+homepage. To change it later, repeat both steps.
+
+## What to type
+
+    ## A heading
+
+    Normal text, **bold**, *italic*, [a link](https://example.com).
+
+    - a list
+
+    ![](/images/my-article/cat.jpg)
+
+    Math in a sentence, $x^2$, or on its own line:
+
+    $$ \frac{\partial f}{\partial x} $$
+
+Put pictures in the folder `images/my-article/` before you publish.
+
+## See it before publishing (optional)
+
+Install pandoc once (`brew install pandoc` on a Mac, `sudo apt install pandoc` on
+Ubuntu), then run `./blog preview` and open http://localhost:8000. With pandoc
+installed, publishing also catches broken equations first.
+
+## If a published article does not show up
+
+Look at the [Actions page](https://github.com/connornm777/connornm777.github.io/actions).
+A red mark means something is wrong in an article, usually an equation, and the site
+stays as it was. Click it to see which one, fix it, and publish again.
+
+## What the folders are
+
+`articles/` is published, `drafts/` is not, `images/` is pictures, and `theme/` is how
+the site looks.
