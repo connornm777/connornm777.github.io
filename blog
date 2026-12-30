@@ -45,7 +45,7 @@ d
 }" theme/index.html > $out/index.html
 	rm $out/entries $out/sorted
 	cp theme/style.css theme/math.woff2 $out/
-	cp -R images $out/
+	cp -R images games $out/
 
 	# Addresses from the old site
 	mkdir $out/html
@@ -74,7 +74,7 @@ preview() {
 	echo "http://localhost:${PORT:-8000} (refresh after saving, Ctrl-C to stop)"
 	while sleep 1; do
 		kill -0 $server 2>/dev/null || die "port ${PORT:-8000} is in use, try: PORT=8001 ./blog preview"
-		[ -z "$(find articles drafts images theme -newer _site/index.html 2>/dev/null | head -1)" ] || build drafts || touch _site/index.html
+		[ -z "$(find articles drafts images games theme -newer _site/index.html 2>/dev/null | head -1)" ] || build drafts || touch _site/index.html
 	done
 }
 
