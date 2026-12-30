@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Asteroids</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<a href="/">Unlucky Charms</a>
+<span><button id="pause">Pause</button> <button id="sound">Sound on</button></span>
+</nav>
+<main id="stage">
+<canvas id="screen"></canvas>
+<div id="message" role="status"></div>
+</main>
+<div id="pad">
+<button data-key="left" aria-label="Turn left">◁</button>
+<button data-key="right" aria-label="Turn right">▷</button>
+<button data-key="jump" aria-label="Hyperspace">Jump</button>
+<button data-key="thrust" aria-label="Thrust">△</button>
+<button data-key="fire" aria-label="Fire">Fire</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
