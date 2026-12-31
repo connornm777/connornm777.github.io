@@ -47,5 +47,8 @@ stays as it was. Click it to see which one, fix it, and publish again.
 
 ## What the folders are
 
-`articles/` is published, `drafts/` is not, `images/` is pictures, and `theme/` is how
-the site looks.
+`articles/` is published, `drafts/` is not, `images/` is pictures, `games/` is
+the games, and `theme/` is how the site looks.
+
+To add a game, put it in its own folder, like `games/my-game/index.html`, and add a
+link to it in `theme/index.html`.
