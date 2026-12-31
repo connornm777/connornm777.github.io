@@ -1,6 +1,5 @@
 ---
 title: "Riemann Curvature Tensor"
-tags: [education, physics]
 date: 2024-12-13
 ---
 
