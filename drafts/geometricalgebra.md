@@ -1,6 +1,5 @@
 ---
 title: "Geometric Algebra Supremecy"
-tags: [physics, humour, education]
 date: 2024-12-13
 ---
 

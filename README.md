@@ -6,9 +6,9 @@ Open a terminal in this folder (`cd connornm777.github.io`).
 
     ./blog write my-article
 
-This opens nvim. Change the title and tags at the top, write below the second `---`,
-then save and quit with `:wq`. It is a draft, so nobody sees it on the site yet. Run
-the same command to keep working on it.
+This opens nvim. Change the title at the top, write below the second `---`, then
+save and quit with `:wq`. It is a draft, so nobody sees it on the site yet. Run the
+same command to keep working on it.
 
 **2. Publish it.**
 
@@ -47,8 +47,5 @@ stays as it was. Click it to see which one, fix it, and publish again.
 
 ## What the folders are
 
-`articles/` is published, `drafts/` is not, `images/` is pictures, `games/` is
-the games, and `theme/` is how the site looks.
-
-To add a game, put it in its own folder, like `games/my-game/index.html`, and add a
-link to it in `theme/index.html`.
+`articles/` is published, `drafts/` is not, `images/` is pictures, and
+`theme/` is how the site looks.

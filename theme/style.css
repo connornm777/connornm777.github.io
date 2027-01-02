@@ -46,7 +46,6 @@ menclose[notation="box"] { border: 1px solid; padding: .5rem; }
 .articles { list-style: none; padding: 0; }
 .articles li { display: flex; gap: 1.5rem; margin: .75rem 0; }
 .articles time { flex: none; line-height: 1.8; }
-.articles .meta { display: block; }
 
 footer { margin-top: 4rem; }
 button { font: inherit; padding: .5rem 1rem; border: 1px solid #999; background: none; color: inherit; cursor: pointer; }

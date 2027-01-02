@@ -10,7 +10,7 @@
 <nav><a href="/">Unlucky Charms</a></nav>
 <main>
 <h1>$title$</h1>
-<p class="meta">$if(date)$<time>$date$</time>$endif$$for(tags)$ · $tags$$endfor$</p>
+$if(date)$<p class="meta"><time>$date$</time></p>$endif$
 $body$
 </main>
 $if(draft)$$else$
